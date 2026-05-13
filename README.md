@@ -31,21 +31,33 @@ O projeto funciona como um explorador de arquivos moderno, permitindo:
 ```txt
 src/
 ├── components/
-├── contexts/
-│   ├── ModalContext.tsx
-│   ├── TaskContext.tsx
-│   └── NotificationContext.tsx
+│   ├── FileExplorer
+│       └── Item
+│   ├── Header
+│   └── PathNavigation
 │
-├── modules/
-│   └── explorer/
-│       ├── components/
-│       ├── hooks/
-│       └── services/
+├── hooks/
+│   ├── api.context.tsx
+│   ├── modal.context.tsx
+│   ├── notification.context.tsx
+│   └── task-tracker.context.tsx
+│
+├── modal/
+│   ├── LoadFolderModal
+│   ├── SettingsModal
+│   └── SyncModal
 │
 ├── services/
-│   └── request.ts
+│   ├── api/
+│       ├── apiClient.ts
+│       ├── compact.module.ts
+│       ├── directories.module.ts
+│       ├── drives.module.ts
+│       ├── files.module.ts
+│       ├── index.ts
+│       └── sync.module.ts
+│   └── notification.service.ts
 │
-├── types/
 └── App.tsx
 ```
 
