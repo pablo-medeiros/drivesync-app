@@ -18,7 +18,6 @@ O projeto funciona como um explorador de arquivos moderno, permitindo:
 
 - ⚛️ React
 - 🟦 TypeScript
-- ⚡ Vite
 - 🎨 TailwindCSS
 - 🔌 Server-Sent Events (SSE)
 - 🧠 Context API
@@ -68,7 +67,7 @@ src/
 ## Clone o projeto
 
 ```bash
-git clone <repo>
+git clone [<repo>](https://github.com/pablo-medeiros/drivesync-app.git)
 ```
 
 ## Instale as dependências
@@ -80,89 +79,7 @@ npm install
 ## Inicie o projeto
 
 ```bash
-npm run dev
-```
-
----
-
-# 📡 Formato das Tasks (SSE)
-
-## Endpoint
-
-```http
-GET /progress/:taskId
-```
-
-## Evento
-
-```json
-{
-  "__name": "Sincronizando arquivos",
-  "progress": 10,
-  "percent": 25,
-  "total": 40,
-  "step": "Copiando arquivos",
-  "message": "Processando..."
-}
-```
-
----
-
-# 📂 Estrutura dos Arquivos
-
-```ts
-interface Item {
-  id: string
-  name: string
-  path: string
-  orderIndex: number
-  createdAt: string
-  updatedAt: string
-  parentId: string | null
-}
-```
-
-## Arquivo
-
-```ts
-interface File extends Item {
-  diskName: string
-}
-```
-
-## Diretório
-
-```ts
-interface Directory extends Item {
-  files: File[]
-  folders: Directory[]
-}
-```
-
----
-
-# 📥 Upload de Arquivos
-
-Compatível com:
-
-```html
-<input type="file" multiple />
-```
-
-Exemplo:
-
-```ts
-const formData = new FormData()
-
-Array.from(files).forEach(file => {
-  formData.append('files', file)
-})
-```
-
-Backend esperado:
-
-```ts
-upload.array('files')
+npm start
 ```
 
 ---
@@ -200,8 +117,8 @@ Modais globais usando Context API.
 - [ ] Histórico de tarefas
 - [ ] Preview de arquivos
 - [ ] Tema claro/escuro
-- [ ] Virtualização de listas
-- [ ] Electron build
+- [ ] Baixar arquivos do YouTube
+- [ ] Converter formatos de arquivos de Mídia
 
 ---
 
@@ -213,4 +130,4 @@ MIT
 
 # 🔥 DriveSync
 
-Um sistema moderno de sincronização e gerenciamento de arquivos em tempo real.
+Um sistema moderno de sincronização e gerenciamento de arquivos para Pendrive em tempo real.
