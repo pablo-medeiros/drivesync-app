@@ -1,46 +1,204 @@
-# Getting Started with Create React App
+# 🚀 DriveSync App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Interface desktop/web do ecossistema **DriveSync**, responsável por gerenciamento de arquivos, sincronização de drives e acompanhamento de tarefas em tempo real.
 
-## Available Scripts
+O projeto funciona como um explorador de arquivos moderno, permitindo:
 
-In the project directory, you can run:
+- 📂 Navegação entre diretórios
+- 🔄 Sincronização de arquivos
+- 📥 Upload via drag & drop
+- 📊 Acompanhamento de tasks em tempo real
+- ⚡ Atualizações usando SSE (Server-Sent Events)
+- 🧠 Persistência de tarefas em andamento
+- 🎯 Interface inspirada no Windows Explorer
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+# 🛠️ Tecnologias
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+- ⚛️ React
+- 🟦 TypeScript
+- ⚡ Vite
+- 🎨 TailwindCSS
+- 🔌 Server-Sent Events (SSE)
+- 🧠 Context API
+- 💾 localStorage
 
-### `npm test`
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+# 📁 Estrutura do Projeto
 
-### `npm run build`
+```txt
+src/
+├── components/
+├── contexts/
+│   ├── ModalContext.tsx
+│   ├── TaskContext.tsx
+│   └── NotificationContext.tsx
+│
+├── modules/
+│   └── explorer/
+│       ├── components/
+│       ├── hooks/
+│       └── services/
+│
+├── services/
+│   └── request.ts
+│
+├── types/
+└── App.tsx
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+# 🚀 Instalação
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Clone o projeto
 
-### `npm run eject`
+```bash
+git clone <repo>
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## Instale as dependências
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+npm install
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+## Inicie o projeto
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+```bash
+npm run dev
+```
 
-## Learn More
+---
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+# 📡 Formato das Tasks (SSE)
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Endpoint
+
+```http
+GET /progress/:taskId
+```
+
+## Evento
+
+```json
+{
+  "__name": "Sincronizando arquivos",
+  "progress": 10,
+  "percent": 25,
+  "total": 40,
+  "step": "Copiando arquivos",
+  "message": "Processando..."
+}
+```
+
+---
+
+# 📂 Estrutura dos Arquivos
+
+```ts
+interface Item {
+  id: string
+  name: string
+  path: string
+  orderIndex: number
+  createdAt: string
+  updatedAt: string
+  parentId: string | null
+}
+```
+
+## Arquivo
+
+```ts
+interface File extends Item {
+  diskName: string
+}
+```
+
+## Diretório
+
+```ts
+interface Directory extends Item {
+  files: File[]
+  folders: Directory[]
+}
+```
+
+---
+
+# 📥 Upload de Arquivos
+
+Compatível com:
+
+```html
+<input type="file" multiple />
+```
+
+Exemplo:
+
+```ts
+const formData = new FormData()
+
+Array.from(files).forEach(file => {
+  formData.append('files', file)
+})
+```
+
+Backend esperado:
+
+```ts
+upload.array('files')
+```
+
+---
+
+# 🔄 Sistema de Tasks
+
+## Funcionalidades
+
+- ✅ Reconexão automática
+- ✅ Persistência em localStorage
+- ✅ Atualização em tempo real
+- ✅ Remoção automática ao finalizar
+- ✅ Múltiplas tasks simultâneas
+
+---
+
+# 🧠 Sistema de Modais
+
+Modais globais usando Context API.
+
+## Recursos
+
+- ✅ Fechar com ESC
+- ✅ Fechar clicando fora
+- ✅ Dimensão padrão global
+- ✅ Scroll automático
+
+---
+
+# 📌 Roadmap
+
+- [ ] Breadcrumb navegável
+- [ ] Context menu (clique direito)
+- [ ] Multi seleção
+- [ ] Histórico de tarefas
+- [ ] Preview de arquivos
+- [ ] Tema claro/escuro
+- [ ] Virtualização de listas
+- [ ] Electron build
+
+---
+
+# 📄 Licença
+
+MIT
+
+---
+
+# 🔥 DriveSync
+
+Um sistema moderno de sincronização e gerenciamento de arquivos em tempo real.
